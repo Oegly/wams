@@ -17,10 +17,11 @@ use crate::ship::*;
 use std::f64::consts::{PI,FRAC_PI_2};
 
 const BG_COLOR: [f32; 4] = [0.6, 0.6, 0.7, 1.0];
-const PALETTE: [[[f32; 4]; 2]; 3] = [
+const PALETTE: [[[f32; 4]; 2]; 4] = [
     [[0.8, 0.4, 0.4, 1.0], [0.6, 0.2, 0.2, 1.0]],
     [[0.38, 0.49, 0.2, 1.0], [0.23, 0.39, 0.03, 1.0]],
     [[0.65, 0.1, 0.1, 1.0], [0.6, 0.2, 0.2, 1.0]],
+    [[0.69, 0.54, 0.39, 1.0], [0.46, 0.34, 0.23, 1.0]],
 ];
 
 fn get_palette(category: usize) -> [[f32; 4]; 2] {
@@ -99,8 +100,8 @@ impl Screen for PistonScreen {
             graphics::polygon(wing_color, &wing, transform, gl);
             graphics::ellipse(ship_color, body, c.transform, gl);
 
-            //graphics::line(ship_color, 1.0, [_x, _y, fx, fy], c.transform, gl);
-            //graphics::line(wing_color, 1.0, [_x, _y, px, py], c.transform, gl);
+            // graphics::line(ship_color, 1.0, [_x, _y, fx, fy], c.transform, gl);
+            // graphics::line(wing_color, 1.0, [_x, _y, px, py], c.transform, gl);
 
             //graphics::rectangle([1.0, 1.0, 1.0, 0.4], ship.trajectory.render_piston(), c.transform, gl);
         });

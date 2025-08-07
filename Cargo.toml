@@ -41,7 +41,3 @@ features = [
 
 [dev-dependencies]
 criterion = "0.1.2"
-
-[[bench]]
-name = "bench_ship"
-harness = false

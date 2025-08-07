@@ -109,5 +109,5 @@
         [350.0, 434.0, 40.0]
     ],
     "spawner": false,
-    "camera_lock": true
+    "camera_follow": [false, false]
 }

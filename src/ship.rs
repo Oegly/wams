@@ -17,7 +17,7 @@ pub const CHICKPEA: usize = 3;
 
 pub const RADIUS: [f64; 4] = [18.0, 16.0, 20.0, 12.0];
 pub const HEALTH: [f64; 4] = [100.0, 25.0, 200.0, 80.0];
-pub const FORCE: [f64; 4] = [80.0, 24.0, 16.0, 24.0];
+pub const FORCE: [f64; 4] = [80.0, 24.0, 24.0, 12.0];
 pub const MASS: [f64; 4] = [1.0, 0.8, 1.2, 0.4];
 
 #[derive(Debug)]
@@ -75,7 +75,7 @@ impl Ship {
         self.vector.add_vector(
             Vector {
                 direction: self.direction,
-                magnitude: self.force.min(self.force * m * time_delta)
+                magnitude: self.force.min(self.force / self.mass * m * time_delta)
             });
     }
 
@@ -357,6 +357,7 @@ impl ShipFactory {
     }
 }
 
+#[derive(Debug)]
 pub struct ShipCache {
     pub id: u32,
     pub category: usize,

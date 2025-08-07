@@ -6,6 +6,7 @@ const rust = import('./pkg/index.js');
 const canvas = document.createElement("canvas");
 canvas.width = 1024;
 canvas.height = 768;
+canvas.style.margin = "auto";
 
 const ctx = canvas.getContext("2d");
 

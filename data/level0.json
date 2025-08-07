@@ -3,8 +3,8 @@
     "mobs": [
     ],
     "asteroids": [
-        [400.0, 400.0, 40.0]
+        [733.0, 550.0, 120.0]
     ],
     "spawner": true,
-    "camera_lock": false
+    "camera_follow": [false, false]
 }

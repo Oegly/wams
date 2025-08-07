@@ -80,7 +80,7 @@ impl Game {
         let walls: Vec<WallArgs> = serde_json::from_value(json["walls"].clone()).unwrap_or(vec![]);
         let spawner = serde_json::from_value(json["spawner"].clone()).unwrap_or(false);
         let next = serde_json::from_value(json["next"].clone()).unwrap_or("level1".to_string());
-        let camera_follow = serde_json::from_value(json["camera_follow"].clone()).unwrap_or((false, false));
+        let camera_follow = serde_json::from_value(json["camera_follow"].clone()).unwrap_or((true, true));
 
         Ok(Game::new(player, mobs, asteroids, walls, spawner, next, camera_follow))
     }
@@ -187,6 +187,7 @@ impl Game {
         self.score += match self.cached_actors[&id].category {
             1 => 100,
             2 => 300,
+            3 => 50,
             _ => 0,
         };
 

@@ -24,10 +24,11 @@ extern "C" {
     fn log(a: String);
 }
 
-const PALETTE: [[&str; 2]; 3] = [
+const PALETTE: [[&str; 2]; 4] = [
     ["#aa4444", "#993333"],
     ["#55bb55", "#44aa44"],
     ["#ee4444", "#dd5555"],
+    ["#b18a64", " #77593c"],
 ];
 
 fn get_palette(category: usize) -> [String; 2] {

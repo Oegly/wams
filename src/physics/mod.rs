@@ -1,5 +1,6 @@
 pub mod circle;
 pub mod collision;
+pub mod force;
 pub mod point;
 pub mod rectangle;
 pub mod segment;
@@ -12,3 +13,4 @@ pub use rectangle::Rectangle;
 pub use segment::Segment;
 pub use shape::Shape;
 pub use vector::Vector;
+pub use force::*;

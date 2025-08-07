@@ -2,7 +2,7 @@ use std::collections::HashMap;
 
 use crate::asteroid::*;
 use crate::broadcast::*;
-use crate::physics::{Circle,Point,Segment,Vector};
+use crate::physics::{Circle,Point,Segment,Vector,sharp_adjust,wobble_adjust};
 use crate::ship::*;
 
 use std::f64::consts::{E,PI,FRAC_PI_2,TAU};
@@ -146,14 +146,7 @@ impl CayenneBrain {
     pub fn chase(&mut self, time_delta: f64, me: &ShipCache, target: &ShipCache) -> Vec<Directive> {
         // How to get to target (from where we are now)
         let ideal = Vector::from(target.get_point() - me.get_point());
-        
-        // Offsetting the sine is important to avoid situations like mobs orbiting the target
-        let delta = ideal.radian_delta(me.vector.direction);
-        let sinimized = Vector::new(me.vector.direction - FRAC_PI_2, me.vector.magnitude * delta.sin());
-        
-        // Don't focus too much on the offset, the priority should be chasing the target
-        let multiplier = 1.0 / (1.0 + E.powf(-delta.abs()));
-        let plan = Vector::new(ideal.direction, delta.cos().abs()) * multiplier + sinimized;
+        let plan = wobble_adjust(ideal, me.vector, me.force / me.mass);
 
         vec![
             Directive::SetDirection(plan.direction),
@@ -212,8 +205,15 @@ impl ChickpeaBrain {
     fn chase(&mut self, actors: &HashMap<u32, ShipCache>, target_id: &u32) -> Vector {
         let me = actors[&self.id].get_point();
         let target = &actors[target_id];
+        let ideal = Vector::from(target.get_point() - me);
         let speed = actors[&self.id].vector.magnitude.abs();
-        let horizon = (speed / FORCE[CHICKPEA]).max(FORCE[CHICKPEA] * 4.0);
+        let horizon = (speed / FORCE[CHICKPEA]).max(FORCE[CHICKPEA] * 8.0);
+
+        let plan = sharp_adjust(
+            ideal, 
+            actors[&self.id].vector - actors[target_id].vector, 
+            FORCE[CHICKPEA] / MASS[CHICKPEA]
+        );
 
         actors.iter()
         .filter(
@@ -229,8 +229,8 @@ impl ChickpeaBrain {
             // If the target is between another ship, don't bother
             !Segment::new(me, ship.get_point()).check_collision_circle(&target.circle)
         )
-        .fold(Vector::from(target.get_point() - me), |sum, (id, ship)| {
-            sum + Vector::from(me - ship.get_point())
+        .fold(plan, |sum, (id, ship)| {
+            sum + Vector::from(me - ship.get_point()) * 2.0
         })
     }
 }
@@ -247,6 +247,6 @@ impl Brain for ChickpeaBrain {
             ];
         }
 
-        vec![]//*Directive::Aim(cast.player_position),*/ Directive::Thrust(1.0 * time_delta)]
+        vec![]
     }
 }
